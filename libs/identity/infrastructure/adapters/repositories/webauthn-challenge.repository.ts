@@ -12,9 +12,7 @@ import {
 import { WebAuthnChallengeModel } from './schemas/webauthn-challenge.model';
 
 @Injectable()
-export class WebAuthnChallengeRepository
-    implements IWebAuthnChallengeRepository
-{
+export class WebAuthnChallengeRepository implements IWebAuthnChallengeRepository {
     constructor(
         @InjectRepository(WebAuthnChallengeModel)
         private readonly repo: Repository<WebAuthnChallengeModel>,

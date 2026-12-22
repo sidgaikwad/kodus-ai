@@ -34,6 +34,8 @@ export class AddPasskeyAuthProvider2026122200000000 implements MigrationInterfac
         await queryRunner.query(
             `ALTER TABLE "auth" ALTER COLUMN "authProvider" SET DEFAULT 'credentials'`,
         );
-        await queryRunner.query(`DROP TYPE "public"."auth_authprovider_enum_old"`);
+        await queryRunner.query(
+            `DROP TYPE "public"."auth_authprovider_enum_old"`,
+        );
     }
 }
