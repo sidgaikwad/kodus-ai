@@ -6,6 +6,7 @@ import { Link } from "@components/ui/link";
 import { Page } from "@components/ui/page";
 
 import { OAuthButtons } from "../components/oauth";
+import { PasskeySignInButton } from "../components/passkey-sign-in";
 import { UserAuthForm } from "../components/user-auth-form";
 
 export const metadata: Metadata = {
@@ -34,6 +35,10 @@ export default function LoginPage() {
                 <Page.Content className="flex-none gap-4">
                     <Suspense>
                         <OAuthButtons />
+                    </Suspense>
+
+                    <Suspense>
+                        <PasskeySignInButton />
                     </Suspense>
 
                     <div className="mt-4 flex w-full flex-row items-center">

@@ -307,6 +307,7 @@
         "@sentry/nestjs": "^11.26.0",
         "@sentry/node": "^11.26.0",
         "@sentry/opentelemetry": "^11.26.0",
+        "@simplewebauthn/server": "^14.2.1",
         "@types/archiver": "^8.0.0",
         "ai": "^7.1.4",
         "ajv": "^8.20.0",

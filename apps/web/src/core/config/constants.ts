@@ -16,6 +16,8 @@ export const API_ROUTES = {
     ssoCallback: "/auth/saml/callback",
     ssoLogin: "/auth/sso/login",
     ssoCheck: "/auth/sso/check",
+    passkeySignInOptions: "/auth/passkeys/sign-in/options",
+    passkeySignInVerify: "/auth/passkeys/sign-in/verify",
 } as const;
 
 export type ApiRoute = (typeof API_ROUTES)[keyof typeof API_ROUTES];

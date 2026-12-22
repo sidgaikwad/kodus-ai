@@ -1,4 +1,5 @@
 import { typedFetch } from "@services/fetch";
+import type { PublicKeyCredentialRequestOptionsJSON } from "@simplewebauthn/browser";
 import type { AxiosResponse } from "axios";
 import { API_ROUTES } from "src/core/config/constants";
 import type { TODO } from "src/core/types";
@@ -242,4 +243,26 @@ export const getOrganizationsByDomain = async (domain: string) => {
         }
         throw error;
     }
+};
+
+// Passkey sign-in. The options come from the browser through the same-origin
+// proxy; the verify call runs server-side, in the NextAuth `passkey`
+// provider, which keeps the tokens the API answers with.
+export const getPasskeySignInOptions =
+    async (): Promise<PublicKeyCredentialRequestOptionsJSON> => {
+        const response = await axiosApi.post(
+            authUrl(API_ROUTES.passkeySignInOptions),
+            {},
+        );
+        return response?.data?.data;
+    };
+
+export const verifyPasskeySignIn = (
+    response: unknown,
+): Promise<
+    AxiosResponse<{ data: { accessToken: string; refreshToken: string } }>
+> => {
+    return axiosApi.post(authUrl(API_ROUTES.passkeySignInVerify), {
+        response,
+    });
 };

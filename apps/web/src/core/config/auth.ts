@@ -15,6 +15,7 @@ import {
     loginOAuth,
     logout,
     refreshAccessToken,
+    verifyPasskeySignIn,
 } from "src/lib/auth/fetchers";
 import {
     AuthProviders,
@@ -131,12 +132,39 @@ const ssoProvider = CredentialsProvider({
     },
 });
 
+// The browser signs the API's challenge with a passkey and posts the result
+// here; the API checks it and answers with tokens, as /auth/login does.
+const passkeyProvider = CredentialsProvider({
+    id: AuthProviders.PASSKEY,
+    name: AuthProviders.PASSKEY,
+    credentials: {
+        response: { label: "Passkey response", type: "text" },
+    },
+    async authorize(credentials) {
+        const raw = credentials?.response;
+        if (typeof raw !== "string" || !raw) return null;
+        try {
+            const response = await verifyPasskeySignIn(JSON.parse(raw));
+            const tokens = response?.data?.data;
+            if (!tokens?.accessToken || !tokens?.refreshToken) return null;
+            return {
+                accessToken: tokens.accessToken,
+                refreshToken: tokens.refreshToken,
+            };
+        } catch {
+            console.error("Passkey sign-in refused by the API");
+            return null;
+        }
+    },
+});
+
 const authOptions: NextAuthConfig = {
     providers: [
         credentialsProvider,
         githubProvider,
         gitlabProvider,
         ssoProvider,
+        passkeyProvider,
     ],
     session: { strategy: "jwt" },
     secret:
