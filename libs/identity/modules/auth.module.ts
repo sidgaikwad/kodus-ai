@@ -16,10 +16,16 @@ import { PollCliLoginUseCase } from '@libs/identity/application/use-cases/cli-au
 import { AUTH_REPOSITORY_TOKEN } from '@libs/identity/domain/auth/contracts/auth.repository.contracts';
 import { AUTH_SERVICE_TOKEN } from '@libs/identity/domain/auth/contracts/auth.service.contracts';
 import { CLI_AUTH_SESSION_REPOSITORY_TOKEN } from '@libs/identity/domain/cli-auth/contracts/cli-auth-session.repository';
+import { USER_PASSKEY_REPOSITORY_TOKEN } from '@libs/identity/domain/passkey/contracts/user-passkey.repository.contract';
+import { WEBAUTHN_CHALLENGE_REPOSITORY_TOKEN } from '@libs/identity/domain/passkey/contracts/webauthn-challenge.repository.contract';
 import { AuthService } from '@libs/identity/infrastructure/adapters/services/auth/auth.service';
 import { JwtStrategy } from '@libs/identity/infrastructure/adapters/services/auth/jwt-auth.strategy';
 import { CliAuthSessionRepository } from '../infrastructure/adapters/repositories/cli-auth-session.repository';
 import { CliAuthSessionModel } from '../infrastructure/adapters/repositories/schemas/cli-auth-session.model';
+import { UserPasskeyModel } from '../infrastructure/adapters/repositories/schemas/user-passkey.model';
+import { WebAuthnChallengeModel } from '../infrastructure/adapters/repositories/schemas/webauthn-challenge.model';
+import { UserPasskeyRepository } from '../infrastructure/adapters/repositories/user-passkey.repository';
+import { WebAuthnChallengeRepository } from '../infrastructure/adapters/repositories/webauthn-challenge.repository';
 
 import { OrganizationModule } from '@libs/organization/modules/organization.module';
 import { ParametersModule } from '@libs/organization/modules/parameters.module';
@@ -33,7 +39,12 @@ import { NotificationModule } from '@libs/notifications/modules/notification.mod
 
 @Module({
     imports: [
-        TypeOrmModule.forFeature([AuthModel, CliAuthSessionModel]),
+        TypeOrmModule.forFeature([
+            AuthModel,
+            CliAuthSessionModel,
+            UserPasskeyModel,
+            WebAuthnChallengeModel,
+        ]),
         ConfigModule.forFeature(jwtConfigLoader),
         JwtModule.registerAsync({
             imports: [ConfigModule],
@@ -77,6 +88,15 @@ import { NotificationModule } from '@libs/notifications/modules/notification.mod
         CompleteCliLoginUseCase,
         PollCliLoginUseCase,
         GetCliLoginInfoUseCase,
+        // Passkeys (WebAuthn)
+        {
+            provide: USER_PASSKEY_REPOSITORY_TOKEN,
+            useClass: UserPasskeyRepository,
+        },
+        {
+            provide: WEBAUTHN_CHALLENGE_REPOSITORY_TOKEN,
+            useClass: WebAuthnChallengeRepository,
+        },
     ],
     exports: [
         AUTH_SERVICE_TOKEN,

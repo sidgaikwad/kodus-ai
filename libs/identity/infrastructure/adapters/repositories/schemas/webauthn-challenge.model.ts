@@ -1,8 +1,7 @@
 import { Column, Entity, Index } from 'typeorm';
 
 import { CoreModel } from '@libs/core/infrastructure/repositories/model/typeOrm';
-
-export type WebAuthnChallengePurpose = 'registration' | 'authentication';
+import type { WebAuthnChallengePurpose } from '@libs/identity/domain/passkey/interfaces/passkey.interface';
 
 /**
  * A challenge the API handed to the browser for one passkey ceremony. It is
