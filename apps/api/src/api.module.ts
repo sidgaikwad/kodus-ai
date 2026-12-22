@@ -62,6 +62,7 @@ import { CliConfigController } from './controllers/cli/cli-config.controller';
 import { CliCentralizedConfigController } from './controllers/cli/cli-centralized-config.controller';
 import { CliKodyRulesController } from './controllers/cli/cli-kody-rules.controller';
 import { CliAuthController } from './controllers/cli-auth.controller';
+import { PasskeyController } from './controllers/passkey.controller';
 import { CliReviewController } from './controllers/cli/cli-review.controller';
 import { CliReviewsController } from './controllers/cli-reviews.controller';
 import { CodeBaseController } from './controllers/codeBase.controller';
@@ -235,6 +236,7 @@ import { SetTeamCliKeyRepositoriesUseCase } from './use-cases/set-team-cli-key-r
         PullRequestController,
         UsersController,
         CliAuthController,
+        PasskeyController,
         CliReviewController,
         CliReviewsController,
         CliConfigController,
