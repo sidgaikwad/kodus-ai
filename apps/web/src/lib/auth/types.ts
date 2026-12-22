@@ -4,6 +4,7 @@ export enum AuthProviders {
     GITHUB = "github",
     GITLAB = "gitlab",
     SSO = "sso",
+    PASSKEY = "passkey",
 }
 
 export enum SSOProtocol {
