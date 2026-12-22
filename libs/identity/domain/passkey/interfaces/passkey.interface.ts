@@ -6,7 +6,7 @@ export interface IUserPasskey {
     /** The owner's email, so a sign-in can load the account like a password login does. */
     userEmail: string;
     credentialId: string;
-    publicKey: Uint8Array;
+    publicKey: Uint8Array<ArrayBuffer>;
     counter: number;
     transports: string[];
     deviceType: string;

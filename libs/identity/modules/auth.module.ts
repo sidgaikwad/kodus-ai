@@ -19,6 +19,7 @@ import { CLI_AUTH_SESSION_REPOSITORY_TOKEN } from '@libs/identity/domain/cli-aut
 import { USER_PASSKEY_REPOSITORY_TOKEN } from '@libs/identity/domain/passkey/contracts/user-passkey.repository.contract';
 import { WEBAUTHN_CHALLENGE_REPOSITORY_TOKEN } from '@libs/identity/domain/passkey/contracts/webauthn-challenge.repository.contract';
 import { AuthService } from '@libs/identity/infrastructure/adapters/services/auth/auth.service';
+import { PasskeyService } from '@libs/identity/infrastructure/adapters/services/auth/passkey.service';
 import { JwtStrategy } from '@libs/identity/infrastructure/adapters/services/auth/jwt-auth.strategy';
 import { CliAuthSessionRepository } from '../infrastructure/adapters/repositories/cli-auth-session.repository';
 import { CliAuthSessionModel } from '../infrastructure/adapters/repositories/schemas/cli-auth-session.model';
@@ -97,9 +98,11 @@ import { NotificationModule } from '@libs/notifications/modules/notification.mod
             provide: WEBAUTHN_CHALLENGE_REPOSITORY_TOKEN,
             useClass: WebAuthnChallengeRepository,
         },
+        PasskeyService,
     ],
     exports: [
         AUTH_SERVICE_TOKEN,
+        PasskeyService,
         JwtModule,
         AUTH_REPOSITORY_TOKEN,
         ...AuthUseCases,

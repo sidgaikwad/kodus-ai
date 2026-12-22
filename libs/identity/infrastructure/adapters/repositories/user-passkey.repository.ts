@@ -39,7 +39,7 @@ export class UserPasskeyRepository implements IUserPasskeyRepository {
             userId: model.user?.uuid,
             userEmail: model.user?.email,
             credentialId: model.credentialId,
-            publicKey: new Uint8Array(model.publicKey),
+            publicKey: Uint8Array.from(model.publicKey),
             counter: Number(model.counter ?? 0),
             transports: model.transports ?? [],
             deviceType: model.deviceType,
@@ -96,7 +96,11 @@ export class UserPasskeyRepository implements IUserPasskeyRepository {
         return this.repo.count({ where: { user: { uuid: userId } } });
     }
 
-    async recordUse(uuid: string, counter: number, usedAt: Date): Promise<void> {
+    async recordUse(
+        uuid: string,
+        counter: number,
+        usedAt: Date,
+    ): Promise<void> {
         await this.repo.update({ uuid }, { counter, lastUsedAt: usedAt });
     }
 
