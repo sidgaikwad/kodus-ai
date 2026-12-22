@@ -20,6 +20,8 @@ import { Input } from "src/core/components/ui/input";
 import { ssoCheck, ssoLogin } from "src/lib/auth/fetchers";
 import { z } from "zod";
 
+import { usePasskeyAutofill } from "./passkey-sign-in";
+
 const signInFormSchema = z.object({
     email: z
         .string()
@@ -49,6 +51,7 @@ export function UserAuthForm() {
     );
     const [isCheckingSSO, setIsCheckingSSO] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const startPasskeyAutofill = usePasskeyAutofill();
     const [ssoAvailable, setSsoAvailable] = useState<{
         active: boolean;
         organizationId: string;
@@ -238,6 +241,10 @@ export function UserAuthForm() {
                                 error={fieldState.error}
                                 autoCapitalize="none"
                                 autoCorrect="off"
+                                // "webauthn" lets the browser suggest saved
+                                // passkeys here (passkey autofill).
+                                autoComplete="username webauthn"
+                                onFocus={startPasskeyAutofill}
                                 disabled={
                                     isSubmitting ||
                                     isCheckingSSO ||
