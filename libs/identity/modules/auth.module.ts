@@ -8,6 +8,7 @@ import { EmailModule } from '@libs/common/email/email.module';
 import { jwtConfigLoader } from '@libs/core/infrastructure/config/loaders/jwt.config.loader';
 import { JWT } from '@libs/core/infrastructure/config/types/jwt/jwt';
 import { UseCases as AuthUseCases } from '@libs/identity/application/use-cases/auth';
+import { PasskeyUseCases } from '@libs/identity/application/use-cases/passkey';
 import { CompleteCliLoginUseCase } from '@libs/identity/application/use-cases/cli-auth/complete-cli-login.use-case';
 import { GetCliLoginInfoUseCase } from '@libs/identity/application/use-cases/cli-auth/get-cli-login-info.use-case';
 import { InitiateCliDeviceLoginUseCase } from '@libs/identity/application/use-cases/cli-auth/initiate-cli-device-login.use-case';
@@ -99,10 +100,12 @@ import { NotificationModule } from '@libs/notifications/modules/notification.mod
             useClass: WebAuthnChallengeRepository,
         },
         PasskeyService,
+        ...PasskeyUseCases,
     ],
     exports: [
         AUTH_SERVICE_TOKEN,
         PasskeyService,
+        ...PasskeyUseCases,
         JwtModule,
         AUTH_REPOSITORY_TOKEN,
         ...AuthUseCases,

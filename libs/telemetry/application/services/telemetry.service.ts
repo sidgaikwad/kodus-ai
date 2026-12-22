@@ -614,7 +614,7 @@ export class TelemetryService {
         userId: string;
         organizationId?: string;
         teamId?: string;
-        method: 'password' | 'oauth' | 'sso';
+        method: 'password' | 'oauth' | 'sso' | 'passkey';
         provider?: string;
     }): Promise<void> {
         await this.safeCall('userLoggedIn', () => {
